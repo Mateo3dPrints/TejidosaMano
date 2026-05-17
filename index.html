@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hilitos del Alma — Tejidos Artesanales</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --amarillo: #F7C948;
+      --coral:    #F4623A;
+      --verde:    #3DB87A;
+      --azul:     #3A7CF4;
+      --rosado:   #F46FA0;
+      --lila:     #A06CF4;
+      --crema:    #FDF6E3;
+      --oscuro:   #1C1209;
+      --font-display: 'Fraunces', serif;
+      --font-body:    'DM Sans', sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--font-body);
+      background-color: var(--crema);
+      color: var(--oscuro);
+      overflow-x: hidden;
+    }
+
+    /* ===== HEADER ===== */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--oscuro);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 2rem;
+      height: 64px;
+    }
+
+    .logo {
+      font-family: var(--font-display);
+      font-size: 1.4rem;
+      font-weight: 900;
+      color: var(--amarillo);
+      letter-spacing: -0.5px;
+    }
+
+    nav a {
+      color: #fff;
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      margin-left: 1.5rem;
+      transition: color 0.2s;
+    }
+    nav a:hover { color: var(--amarillo); }
+
+    /* ===== HERO ===== */
+    .hero {
+      min-height: 90vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0;
+      overflow: hidden;
+    }
+
+    .hero-left {
+      background: var(--coral);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 4rem 3.5rem;
+      position: relative;
+    }
+
+    .hero-left::after {
+      content: '';
+      position: absolute;
+      top: -60px; right: -60px;
+      width: 200px; height: 200px;
+      border-radius: 50%;
+      background: var(--amarillo);
+      opacity: 0.4;
+    }
+
+    .hero-tag {
+      display: inline-block;
+      background: var(--amarillo);
+      color: var(--oscuro);
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 1.5rem;
+      width: fit-content;
+    }
+
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.8rem, 5vw, 4.5rem);
+      font-weight: 900;
+      color: #fff;
+      line-height: 1.05;
+      margin-bottom: 1.2rem;
+    }
+
+    .hero-title em {
+      font-style: italic;
+      color: var(--amarillo);
+    }
+
+    .hero-desc {
+      color: rgba(255,255,255,0.85);
+      font-size: 1.05rem;
+      line-height: 1.7;
+      max-width: 380px;
+      margin-bottom: 2rem;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--oscuro);
+      color: var(--amarillo);
+      font-family: var(--font-body);
+      font-size: 1rem;
+      font-weight: 600;
+      padding: 14px 28px;
+      border-radius: 999px;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.15s, box-shadow 0.15s;
+      width: fit-content;
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,0.25); }
+
+    .hero-right {
+      background: var(--verde);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-right::before {
+      content: '';
+      position: absolute;
+      bottom: -80px; left: -80px;
+      width: 300px; height: 300px;
+      border-radius: 50%;
+      background: var(--azul);
+      opacity: 0.3;
+    }
+
+    .yarn-art {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+    }
+
+    .yarn-emoji {
+      font-size: 9rem;
+      display: block;
+      animation: float 4s ease-in-out infinite;
+      filter: drop-shadow(0 20px 40px rgba(0,0,0,0.2));
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50%       { transform: translateY(-18px); }
+    }
+
+    .yarn-label {
+      margin-top: 1rem;
+      background: rgba(255,255,255,0.25);
+      border-radius: 999px;
+      padding: 8px 20px;
+      color: #fff;
+      font-weight: 600;
+      font-size: 0.95rem;
+      backdrop-filter: blur(4px);
+    }
+
+    /* ===== FRANJA COLOR ===== */
+    .color-strip {
+      display: flex;
+      height: 12px;
+    }
+    .color-strip span { flex: 1; }
+
+    /* ===== PRODUCTOS ===== */
+    .section {
+      padding: 5rem 2rem;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .section-label {
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--coral);
+      margin-bottom: 0.5rem;
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 900;
+      line-height: 1.1;
+      margin-bottom: 2.5rem;
+    }
+
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .product-card {
+      border-radius: 20px;
+      overflow: hidden;
+      transition: transform 0.2s, box-shadow 0.2s;
+      cursor: pointer;
+    }
+    .product-card:hover { transform: translateY(-6px); box-shadow: 0 20px 48px rgba(0,0,0,0.13); }
+
+    .card-img {
+      height: 220px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 5rem;
+    }
+
+    .card-body {
+      background: #fff;
+      padding: 1.25rem 1.5rem;
+    }
+
+    .card-name {
+      font-family: var(--font-display);
+      font-size: 1.3rem;
+      font-weight: 700;
+      margin-bottom: 0.3rem;
+    }
+
+    .card-desc {
+      font-size: 0.9rem;
+      color: #666;
+      line-height: 1.5;
+      margin-bottom: 1rem;
+    }
+
+    .card-price {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--oscuro);
+    }
+
+    .card-cta {
+      display: inline-block;
+      margin-top: 0.8rem;
+      background: var(--verde);
+      color: #fff;
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 8px 18px;
+      border-radius: 999px;
+      text-decoration: none;
+      transition: opacity 0.15s;
+    }
+    .card-cta:hover { opacity: 0.85; }
+
+    /* ===== COLORES DISPONIBLES ===== */
+    .colores-section {
+      background: var(--oscuro);
+      color: #fff;
+      padding: 4rem 2rem;
+      text-align: center;
+    }
+
+    .colores-section .section-label { color: var(--amarillo); }
+    .colores-section .section-title { color: #fff; margin-bottom: 1rem; }
+    .colores-section p { color: rgba(255,255,255,0.7); max-width: 500px; margin: 0 auto 2rem; }
+
+    .swatches {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: center;
+    }
+
+    .swatch {
+      width: 52px; height: 52px;
+      border-radius: 50%;
+      border: 3px solid rgba(255,255,255,0.15);
+      transition: transform 0.15s, border-color 0.15s;
+      cursor: pointer;
+      position: relative;
+    }
+    .swatch:hover { transform: scale(1.2); border-color: #fff; }
+
+    /* ===== POR QUÉ ELEGIRNOS ===== */
+    .why-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.5rem;
+      margin-top: 2.5rem;
+    }
+
+    .why-card {
+      padding: 2rem 1.5rem;
+      border-radius: 20px;
+      text-align: center;
+    }
+
+    .why-icon { font-size: 2.5rem; margin-bottom: 1rem; }
+    .why-title { font-family: var(--font-display); font-size: 1.15rem; font-weight: 700; margin-bottom: 0.5rem; }
+    .why-text { font-size: 0.9rem; line-height: 1.6; color: #555; }
+
+    /* ===== FORMULARIO WHATSAPP ===== */
+    .form-section {
+      background: linear-gradient(135deg, var(--lila) 0%, var(--azul) 100%);
+      padding: 5rem 2rem;
+    }
+
+    .form-inner {
+      max-width: 640px;
+      margin: 0 auto;
+      background: #fff;
+      border-radius: 28px;
+      padding: 3rem 2.5rem;
+      box-shadow: 0 32px 80px rgba(0,0,0,0.2);
+    }
+
+    .form-inner .section-label { margin-bottom: 0.5rem; }
+    .form-inner .section-title { margin-bottom: 0.3rem; font-size: 2rem; }
+    .form-inner p { color: #666; margin-bottom: 2rem; font-size: 0.95rem; }
+
+    .form-group { margin-bottom: 1.2rem; }
+
+    label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: var(--oscuro);
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 12px 16px;
+      border: 2px solid #e8e2d9;
+      border-radius: 12px;
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      background: var(--crema);
+      color: var(--oscuro);
+      transition: border-color 0.2s;
+      outline: none;
+    }
+    input:focus, select:focus, textarea:focus { border-color: var(--lila); }
+
+    textarea { resize: vertical; min-height: 110px; }
+
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+    .btn-whatsapp {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      background: #25D366;
+      color: #fff;
+      font-family: var(--font-body);
+      font-size: 1.05rem;
+      font-weight: 700;
+      padding: 16px;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      margin-top: 0.5rem;
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+    .btn-whatsapp:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(37,211,102,0.4); }
+
+    .wsp-icon { font-size: 1.3rem; }
+
+    /* ===== FOOTER ===== */
+    footer {
+      background: var(--oscuro);
+      color: rgba(255,255,255,0.6);
+      text-align: center;
+      padding: 2rem;
+      font-size: 0.9rem;
+    }
+
+    footer strong { color: var(--amarillo); }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 768px) {
+      .hero { grid-template-columns: 1fr; min-height: auto; }
+      .hero-left { padding: 3rem 1.5rem; }
+      .hero-right { min-height: 280px; }
+      .yarn-emoji { font-size: 6rem; }
+      .form-row { grid-template-columns: 1fr; }
+      .form-inner { padding: 2rem 1.25rem; }
+      nav { display: none; }
+    }
+
+    /* ===== ANIMACIÓN ENTRADA ===== */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.6s, transform 0.6s;
+    }
+    .fade-up.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="logo">🧶 Hilitos del Alma</div>
+  <nav>
+    <a href="#productos">Productos</a>
+    <a href="#colores">Colores</a>
+    <a href="#nosotros">Nosotros</a>
+    <a href="#pedido">Hacer pedido</a>
+  </nav>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <span class="hero-tag">✨ 100% Hecho a mano</span>
+    <h1 class="hero-title">Tejidos que<br/><em>abrazan</em><br/>el alma</h1>
+    <p class="hero-desc">Corros y cuellos infinitos tejidos con amor, lana de calidad y los colores más vibrantes de la temporada. Cada pieza es única.</p>
+    <a href="#pedido" class="btn-primary">
+      <span>🛒</span> Hacé tu pedido
+    </a>
+  </div>
+  <div class="hero-right">
+    <div class="yarn-art">
+      <span class="yarn-emoji">🧣</span>
+      <div class="yarn-label">Tejidos artesanales únicos</div>
+    </div>
+  </div>
+</section>
+
+<!-- FRANJA -->
+<div class="color-strip">
+  <span style="background:var(--amarillo)"></span>
+  <span style="background:var(--coral)"></span>
+  <span style="background:var(--verde)"></span>
+  <span style="background:var(--azul)"></span>
+  <span style="background:var(--rosado)"></span>
+  <span style="background:var(--lila)"></span>
+</div>
+
+<!-- PRODUCTOS -->
+<section id="productos" class="section">
+  <p class="section-label">Nuestros productos</p>
+  <h2 class="section-title">Lo que tejemos<br/>con amor 🧶</h2>
+
+  <div class="products-grid">
+
+    <div class="product-card fade-up">
+      <div class="card-img" style="background:var(--rosado)">🧣</div>
+      <div class="card-body">
+        <div class="card-name">Corro Clásico</div>
+        <div class="card-desc">Suave y abrigado, perfecto para cualquier cuello. Disponible en todos los colores.</div>
+        <div class="card-price">Consultá precio</div>
+        <a href="#pedido" class="card-cta">Pedir por WhatsApp</a>
+      </div>
+    </div>
+
+    <div class="product-card fade-up">
+      <div class="card-img" style="background:var(--azul)">🌀</div>
+      <div class="card-body">
+        <div class="card-name">Cuello Infinito</div>
+        <div class="card-desc">Con vuelta doble para más abrigo. Ideal para días de frío intenso. ¡No se cae!</div>
+        <div class="card-price">Consultá precio</div>
+        <a href="#pedido" class="card-cta">Pedir por WhatsApp</a>
+      </div>
+    </div>
+
+    <div class="product-card fade-up">
+      <div class="card-img" style="background:var(--amarillo)">✨</div>
+      <div class="card-body">
+        <div class="card-name">Combo Especial</div>
+        <div class="card-desc">Corro + cuello infinito combinados. Elegí los colores y te lo hacemos a medida.</div>
+        <div class="card-price">Consultá precio</div>
+        <a href="#pedido" class="card-cta">Pedir por WhatsApp</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- COLORES -->
+<section id="colores" class="colores-section">
+  <p class="section-label">Paleta de colores</p>
+  <h2 class="section-title">¡Elegí tu color favorito!</h2>
+  <p>Trabajamos con una enorme variedad de colores. Si no está el que buscás, ¡preguntanos! Hacemos pedidos personalizados.</p>
+  <div class="swatches">
+    <div class="swatch" style="background:#F4623A" title="Coral"></div>
+    <div class="swatch" style="background:#F7C948" title="Amarillo"></div>
+    <div class="swatch" style="background:#3DB87A" title="Verde"></div>
+    <div class="swatch" style="background:#3A7CF4" title="Azul"></div>
+    <div class="swatch" style="background:#F46FA0" title="Rosado"></div>
+    <div class="swatch" style="background:#A06CF4" title="Lila"></div>
+    <div class="swatch" style="background:#E84545" title="Rojo"></div>
+    <div class="swatch" style="background:#FF8C42" title="Naranja"></div>
+    <div class="swatch" style="background:#5C6BC0" title="Índigo"></div>
+    <div class="swatch" style="background:#26C6DA" title="Celeste"></div>
+    <div class="swatch" style="background:#8D6E63" title="Marrón"></div>
+    <div class="swatch" style="background:#78909C" title="Gris"></div>
+    <div class="swatch" style="background:#212121" title="Negro"></div>
+    <div class="swatch" style="background:#FFF9F0; border-color:rgba(255,255,255,0.4)" title="Crema"></div>
+  </div>
+</section>
+
+<!-- POR QUÉ ELEGIRNOS -->
+<section id="nosotros" class="section">
+  <p class="section-label">¿Por qué elegirnos?</p>
+  <h2 class="section-title">Tejido con amor,<br/>entregado con cariño 💛</h2>
+
+  <div class="why-grid">
+    <div class="why-card fade-up" style="background:#FFF0EC">
+      <div class="why-icon">🤲</div>
+      <div class="why-title">100% Artesanal</div>
+      <div class="why-text">Cada pieza es tejida a mano, con dedicación y atención al detalle en cada punto.</div>
+    </div>
+    <div class="why-card fade-up" style="background:#F0FFF7">
+      <div class="why-icon">🎨</div>
+      <div class="why-title">A tu medida</div>
+      <div class="why-text">Elegís el color, el tamaño y el estilo. Lo hacemos especialmente para vos.</div>
+    </div>
+    <div class="why-card fade-up" style="background:#F0F4FF">
+      <div class="why-icon">🚀</div>
+      <div class="why-title">Envíos</div>
+      <div class="why-text">Enviamos a todo el país. Consultanos por los tiempos y opciones de entrega.</div>
+    </div>
+    <div class="why-card fade-up" style="background:#FDF0FF">
+      <div class="why-icon">💬</div>
+      <div class="why-title">Atención directa</div>
+      <div class="why-text">Hablás directamente con la artesana. Sin intermediarios, con amor real.</div>
+    </div>
+  </div>
+</section>
+
+<!-- FORMULARIO WHATSAPP -->
+<section id="pedido" class="form-section">
+  <div class="form-inner">
+    <p class="section-label">¡Hacé tu pedido!</p>
+    <h2 class="section-title">Escribinos por<br/>WhatsApp 💬</h2>
+    <p>Completá el formulario y te mandamos directo al chat de WhatsApp con toda la info lista.</p>
+
+    <div class="form-group">
+      <label for="nombre">Tu nombre</label>
+      <input type="text" id="nombre" placeholder="Ej: Sofía González" />
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label for="producto">Producto</label>
+        <select id="producto">
+          <option value="">Seleccioná...</option>
+          <option value="Corro Clásico">Corro Clásico</option>
+          <option value="Cuello Infinito">Cuello Infinito</option>
+          <option value="Combo Especial">Combo Especial</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="color">Color preferido</label>
+        <input type="text" id="color" placeholder="Ej: azul, rojo, lila..." />
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="mensaje">Detalles extra o consulta</label>
+      <textarea id="mensaje" placeholder="Contanos cualquier detalle: talla, combinación de colores, regalo, fecha límite..."></textarea>
+    </div>
+
+    <button class="btn-whatsapp" onclick="enviarWhatsApp()">
+      <span class="wsp-icon">📲</span> Enviar pedido por WhatsApp
+    </button>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>Hecho con 🧶 y mucho amor &nbsp;·&nbsp; <strong>Hilitos del Alma</strong></p>
+  <p style="margin-top:6px;font-size:0.8rem">Tejidos artesanales · Corros y cuellos infinitos · Envíos a todo el país</p>
+</footer>
+
+<script>
+  /* ===== WhatsApp ===== */
+  function enviarWhatsApp() {
+    const nombre   = document.getElementById('nombre').value.trim();
+    const producto = document.getElementById('producto').value;
+    const color    = document.getElementById('color').value.trim();
+    const mensaje  = document.getElementById('mensaje').value.trim();
+
+    if (!nombre || !producto) {
+      alert('Por favor, completá tu nombre y elegí un producto 😊');
+      return;
+    }
+
+    // ⚠️ Reemplazá este número con el tuyo (con código de país, sin +)
+    const numero = '5491100000000';
+
+    let texto = `¡Hola! Me llamo *${nombre}* y quiero hacer un pedido 🧶\n\n`;
+    texto += `*Producto:* ${producto}\n`;
+    if (color) texto += `*Color:* ${color}\n`;
+    if (mensaje) texto += `*Detalles:* ${mensaje}\n`;
+    texto += `\n¡Espero tu respuesta! 😊`;
+
+    const url = `https://wa.me/${numero}?text=${encodeURIComponent(texto)}`;
+    window.open(url, '_blank');
+  }
+
+  /* ===== Animación scroll ===== */
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('visible'); }
+    });
+  }, { threshold: 0.15 });
+
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
